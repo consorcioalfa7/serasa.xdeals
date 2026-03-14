@@ -1,0 +1,58 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../db/custom.db"
+}
+
+// Clientes que utilizam os serviços
+model Cliente {
+  id        String   @id @default(cuid())
+  nome      String
+  cpf       String   @unique
+  contato   String   // Telefone ou email
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  transacoes Transacao[]
+}
+
+// Transações de pagamento
+model Transacao {
+  id              String   @id @default(cuid())
+  transactionId   String   @unique // ID da transação Mistic
+  clienteId       String
+  tipoServico     String   // SCORE, LIMPA_NOME, COMPRA_DIVIDA
+  valor           Float
+  status          String   @default("PENDENTE") // PENDENTE, PAGO, CANCELADO
+  qrCode          String?  // Base64 QR Code
+  copyPaste       String?  // Código PIX copia e cola
+  dadosAdicionais String?  // JSON com dados extras
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  pagoEm          DateTime?
+  
+  cliente Cliente @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+}
+
+// Histórico de chats com IA
+model ChatSession {
+  id        String   @id @default(cuid())
+  clienteId String?
+  mensagens String   // JSON array de mensagens
+  status    String   @default("ATIVA")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Configurações do sistema
+model Configuracao {
+  id    String @id @default(cuid())
+  chave String @unique
+  valor String
+}

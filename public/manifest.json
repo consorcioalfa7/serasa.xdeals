@@ -1,0 +1,19 @@
+{
+  "name": "Serasa XDeals",
+  "short_name": "Serasa XDeals",
+  "description": "Soluções para sua Vida Financeira - Parceiro Oficial Serasa",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#4F46E5",
+  "theme_color": "#4F46E5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/serasa-logo.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "categories": ["finance", "business"]
+}
